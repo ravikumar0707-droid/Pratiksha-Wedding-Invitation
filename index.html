@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Invitation</title>
+
+<style>
+body {
+  margin:0;
+  font-family:sans-serif;
+  text-align:center;
+  background:#fbeee6;
+}
+
+.page { display:none; }
+.active { display:block; }
+
+button {
+  padding:12px 20px;
+  margin:10px;
+  font-size:16px;
+  border-radius:10px;
+  border:none;
+  background:#ff7b54;
+  color:white;
+}
+
+img {
+  width:100%;
+  max-width:500px;
+  border-radius:10px;
+}
+</style>
+
+</head>
+
+<body onclick="playMusicOnce()" ontouchstart="playMusicOnce()">
+
+<!-- 🎵 Music -->
+
+<audio id="music" loop>
+  <source src="morbani.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Start -->
+
+<div id="start" class="active">
+  <h2>💍 શુભલગ્ન આમંત્રણ 💍</h2>
+  <button onclick="startInvite()">Open Invitation</button>
+</div>
+
+<!-- Page 1 -->
+
+<div class="page" id="page1">
+  <img src="page1.jpg"><br>
+  <button onclick="showPage(0)">← Previous</button>
+  <button onclick="showPage(2)">Next →</button>
+</div>
+
+<!-- Page 2 -->
+
+<div class="page" id="page2">
+  <img src="page2.jpg"><br>
+  <button onclick="showPage(1)">← Previous</button>
+  <button onclick="showPage(3)">Next →</button>
+</div>
+
+<!-- Page 3 -->
+
+<div class="page" id="page3">
+  <img src="page3.jpg"><br>
+  <button onclick="showPage(2)">← Previous</button>
+  <button onclick="showPage(4)">Next →</button>
+</div>
+
+<!-- Page 4 -->
+
+<div class="page" id="page4">
+  <img src="page4.jpg"><br>
+  <button onclick="showPage(3)">← Previous</button><br><br>
+
+  <a href="https://www.google.com/maps?q=20.795800,73.622954">
+    <button>📍 Location</button>
+  </a>
+</div>
+
+<script>
+let musicStarted = false;
+
+// 👉 Anywhere click → music play (only once)
+function playMusicOnce(){
+  if(!musicStarted){
+    var music = document.getElementById("music");
+    music.play();
+    musicStarted = true;
+  }
+}
+
+function startInvite(){
+  showPage(1);
+}
+
+function showPage(num){
+  document.querySelectorAll('.active').forEach(e=>e.classList.remove('active'));
+
+  if(num === 0){
+    document.getElementById('start').classList.add('active');
+  } else {
+    document.getElementById('page'+num).classList.add('active');
+  }
+}
+</script>
+
+</body>
+</html>
